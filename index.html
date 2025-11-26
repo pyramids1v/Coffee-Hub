@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Hub - تجربة قهوة استثنائية</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: #0a0a0a;
+            color: #f5f5f5;
+            overflow-x: hidden;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .footer-section p {
+            font-variant-numeric: lining-nums;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(212, 165, 116, 0.15);
+            border-bottom: 1px solid rgba(212, 165, 116, 0.2);
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #d4a574 0%, #f4d5a6 50%, #d4a574 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(212, 165, 116, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #f5f5f5;
+            text-decoration: none;
+            font-size: 1.15rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a:hover {
+            color: #d4a574;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #d4a574, transparent);
+            transition: width 0.4s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.7), rgba(44, 24, 16, 0.8)),
+                        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(212, 165, 116, 0.2) 0%, transparent 70%);
+            animation: pulseGlow 6s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 2rem;
+            max-width: 1000px;
+        }
+
+        .hero h1 {
+            font-size: 5.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #d4a574 50%, #fff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            text-shadow: 0 10px 40px rgba(212, 165, 116, 0.5);
+            animation: fadeInDown 1.2s ease;
+            letter-spacing: 3px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #d4a574;
+            font-weight: 700;
+            animation: fadeInUp 1.2s ease 0.3s both;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            color: #e8d5c4;
+            line-height: 1.8;
+            animation: fadeInUp 1.2s ease 0.5s both;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.5rem 4rem;
+            background: linear-gradient(135deg, #d4a574 0%, #f4d5a6 50%, #d4a574 100%);
+            background-size: 200% 200%;
+            color: #1a1a1a;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 900;
+            transition: all 0.4s;
+            box-shadow: 0 10px 40px rgba(212, 165, 116, 0.5);
+            animation: fadeInUp 1.2s ease 0.8s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-8px) scale(1.08);
+            box-shadow: 0 15px 50px rgba(212, 165, 116, 0.7);
+            background-position: 100% 0;
+        }
+
+        .section {
+            padding: 6rem 5%;
+            position: relative;
+            background: #0a0a0a;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #d4a574 0%, #f4d5a6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #b8935f;
+            margin-bottom: 4rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 350px;
+            overflow: hidden;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .gallery-item-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(10, 10, 10, 0.95), transparent);
+            padding: 2rem;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-item-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-item-overlay h3 {
+            color: #d4a574;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .gallery-item-overlay p {
+            color: #e8d5c4;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            filter: brightness(0.8);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.15);
+            filter: brightness(1);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.3), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .menu-item {
+            background: linear-gradient(135deg, rgba(30, 20, 15, 0.8), rgba(58, 35, 23, 0.8));
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            overflow: hidden;
+            transition: all 0.5s;
+            border: 2px solid rgba(212, 165, 116, 0.3);
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.15) 0%, transparent 70%);
+            opacity: 0;
+            transition: all 0.5s;
+        }
+
+        .menu-item:hover::before {
+            opacity: 1;
+            animation: rotate 8s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .menu-item:hover {
+            transform: translateY(-15px);
+            border-color: #d4a574;
+            box-shadow: 0 20px 60px rgba(212, 165, 116, 0.4);
+        }
+
+        .menu-item-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .menu-item:hover .menu-item-image {
+            transform: scale(1.1);
+        }
+
+        .menu-item-content {
+            padding: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .menu-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 4px 8px rgba(212, 165, 116, 0.5));
+        }
+
+        .menu-item h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #d4a574;
+            font-weight: 700;
+        }
+
+        .menu-item p {
+            font-size: 1.15rem;
+            color: #c8b5a3;
+            line-height: 1.8;
+        }
+
+        .about-section {
+            background: linear-gradient(135deg, rgba(30, 20, 15, 0.9), rgba(58, 35, 23, 0.9));
+            border-radius: 30px;
+            padding: 5rem;
+            margin: 3rem 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+            border: 2px solid rgba(212, 165, 116, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.1) 0%, transparent 70%);
+            animation: pulseGlow 8s ease-in-out infinite;
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.3rem;
+            line-height: 2;
+            color: #e8d5c4;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1410 100%);
+            padding: 4rem 5%;
+            border-top: 2px solid rgba(212, 165, 116, 0.3);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+        }
+
+        .footer-section h3 {
+            color: #d4a574;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #c8b5a3;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s;
+        }
+
+        .phone-number {
+            direction: ltr;
+            display: inline-block;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-section a:hover {
+            color: #d4a574;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 165, 116, 0.2);
+            color: #b8935f;
+            font-size: 1.1rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(212, 165, 116, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            border: 2px solid rgba(212, 165, 116, 0.3);
+        }
+
+        .social-icon:hover {
+            background: #d4a574;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 165, 116, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .nav-links {
+                gap: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">☕ COFFEE HUB</div>
+        <ul class="nav-links">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#gallery">المعرض</a></li>
+            <li><a href="#menu">القائمة</a></li>
+            <li><a href="#about">من نحن</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="floating">COFFEE HUB</h1>
+            <p class="subtitle">رحلة استثنائية في عالم القهوة الفاخرة</p>
+            <p>اكتشف معنى القهوة الحقيقية في أجواء عصرية تجمع بين الأصالة والفخامة</p>
+            <a href="#menu" class="cta-button">استكشف قائمتنا الآن</a>
+        </div>
+    </section>
+
+    <section class="section" id="gallery">
+        <h2 class="section-title">معرض الصور</h2>
+        <p class="section-subtitle">لحظات من داخل Coffee Hub</p>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=800&q=80" alt="أجواء المقهى">
+                <div class="gallery-item-overlay">
+                    <h3>أجواء دافئة ومريحة</h3>
+                    <p>مساحات مصممة بعناية لتوفر لك الراحة التامة</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=800&q=80" alt="تحضير القهوة">
+                <div class="gallery-item-overlay">
+                    <h3>تحضير احترافي</h3>
+                    <p>باريستا محترفون يحضرون كل فنجان بإتقان</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=800&q=80" alt="لاتيه آرت">
+                <div class="gallery-item-overlay">
+                    <h3>فن اللاتيه</h3>
+                    <p>إبداع في كل كوب نقدمه لك</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=800&q=80" alt="باريستا محترف">
+                <div class="gallery-item-overlay">
+                    <h3>خبرة وشغف</h3>
+                    <p>فريق متخصص في فن صناعة القهوة</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80" alt="ديكور المقهى">
+                <div class="gallery-item-overlay">
+                    <h3>تصميم عصري</h3>
+                    <p>ديكور أنيق يجمع بين الحداثة والدفء</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=800&q=80" alt="قهوة طازجة">
+                <div class="gallery-item-overlay">
+                    <h3>نكهة أصيلة</h3>
+                    <p>حبوب قهوة طازجة محمصة بإتقان</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="menu">
+        <h2 class="section-title">قائمتنا المميزة</h2>
+        <p class="section-subtitle">مجموعة فاخرة من أجود المشروبات والمأكولات</p>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=600&q=80" alt="إسبريسو" class="menu-item-image">
+                <div class="menu-item-content">
+                    <div class="menu-icon">☕</div>
+                    <h3>إسبريسو كلاسيكي</h3>
+                    <p>قهوة إسبريسو إيطالية أصيلة محضرة بدقة من أجود حبوب البن المحمصة حديثاً</p>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=80" alt="كابتشينو" class="menu-item-image">
+                <div class="menu-item-content">
+                    <div class="menu-icon">🥤</div>
+                    <h3>كابتشينو فاخر</h3>
+                    <p>مزيج متقن من الإسبريسو القوي والحليب الكريمي مع رغوة خفيفة كالحرير</p>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80" alt="حلويات" class="menu-item-image">
+                <div class="menu-item-content">
+                    <div class="menu-icon">🍰</div>
+                    <h3>حلويات طازجة يومياً</h3>
+                    <p>تشكيلة فاخرة من الكيك والمعجنات المحضرة بحب من قبل خبازينا المحترفين</p>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1517487881594-2787fef5ebf7?w=600&q=80" alt="مشروبات باردة" class="menu-item-image">
+                <div class="menu-item-content">
+                    <div class="menu-icon">🧊</div>
+                    <h3>مشروبات باردة منعشة</h3>
+                    <p>قهوة مثلجة ومشروبات باردة مبتكرة لتنعش يومك في أي وقت</p>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1563822249548-9a72b6353cd1?w=600&q=80" alt="شاي" class="menu-item-image">
+                <div class="menu-item-content">
+                    <div class="menu-icon">🍵</div>
+                    <h3>شاي فاخر من العالم</h3>
+                    <p>مجموعة منتقاة من أرقى أنواع الشاي من مختلف أنحاء العالم</p>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?w=600&q=80" alt="وجبات خفيفة" class="menu-item-image">
+                <div class="menu-item-content">
+                    <div class="menu-icon">🥐</div>
+                    <h3>وجبات خفيفة مميزة</h3>
+                    <p>سندويشات صحية وأطباق مبتكرة مثالية لوجبة خفيفة لذيذة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <h2 class="section-title">قصتنا</h2>
+        <p class="section-subtitle">شغف القهوة يجمعنا</p>
+        <div class="about-section">
+            <div class="about-content">
+                <p>Coffee Hub ليس مجرد مقهى عادي، بل هو وجهة لعشاق القهوة الحقيقية. منذ افتتاحنا، كرسنا أنفسنا لتقديم تجربة قهوة استثنائية تجمع بين الجودة العالية والأجواء الدافئة المريحة.</p>
+                <br>
+                <p>نختار حبوب القهوة بعناية فائقة من أفضل المزارع المتخصصة حول العالم، ونحمصها محلياً بخبرة تمتد لسنوات لضمان الحصول على النكهة المثالية. فريقنا من الباريستا المحترفين يعمل بشغف يومياً لتقديم كل فنجان بإتقان، لأننا نؤمن بأن القهوة الرائعة تصنع اللحظات المميزة.</p>
+                <br>
+                <p>سواء كنت تبحث عن مكان هادئ للعمل، أو لقاء الأصدقاء، أو ببساطة الاستمتاع بفنجان قهوة مثالي، Coffee Hub هو وجهتك المفضلة.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>📍 موقعنا</h3>
+                <p>شارع التحرير، وسط البلد</p>
+                <p>القاهرة، مصر</p>
+                <p>بجوار محطة مترو السادات</p>
+            </div>
+            <div class="footer-section">
+                <h3>📞 اتصل بنا</h3>
+                <p>الهاتف: <span class="phone-number">02 2735 8642</span></p>
+                <p>الموبايل: <span class="phone-number">0100 234 5678</span></p>
+                <p>واتساب: <span class="phone-number">0100 234 5678</span></p>
+            </div>
+            <div class="footer-section">
+                <h3>⏰ أوقات العمل</h3>
+                <p>السبت - الخميس: 8 ص - 12 م</p>
+                <p>الجمعة: 10 ص - 1 ص</p>
+                <p>نقدم خدمة التوصيل طوال اليوم</p>
+            </div>
+            <div class="footer-section">
+                <h3>✉️ تواصل معنا</h3>
+                <p>info@coffeehub-eg.com</p>
+                <p>orders@coffeehub-eg.com</p>
+                <div class="social-icons">
+                    <div class="social-icon">📱</div>
+                    <div class="social-icon">📘</div>
+                    <div class="social-icon">📷</div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Coffee Hub Egypt. جميع الحقوق محفوظة | تصميم وتطوير بشغف ❤️</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.animation = `fadeInUp 0.8s ease forwards`;
+                    }, index * 100);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.menu-item, .gallery-item').forEach(item => {
+            item.style.opacity = '0';
+            observer.observe(item);
+        });
+
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
